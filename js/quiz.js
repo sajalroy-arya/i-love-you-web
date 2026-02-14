@@ -5,12 +5,12 @@ const quizData = [
         b: "In a park",
         c: "At a party",
         d: "Online",
-        correct: "a" // Change this to the real answer
+        correct: "d"
     },
     {
         question: "What is my favorite food?",
         a: "Pizza",
-        b: "Sushi",
+        b: "Biryani",
         c: "Pasta",
         d: "Tacos",
         correct: "b"
@@ -19,16 +19,16 @@ const quizData = [
         question: "What is our anniversary date?",
         a: "Feb 14",
         b: "Jan 1",
-        c: "Dec 25",
+        c: "Oct 28",
         d: "July 4",
-        correct: "a"
+        correct: "c"
     },
     {
-        question: "Who said 'I love you' first?",
-        a: "Me",
+        question: "Who loves more?",
+        a: "Ofc me",
         b: "You",
-        c: "Both at the same time",
-        d: "We texted it",
+        c: "Equal",
+        d: "The Cats",
         correct: "a"
     }
 ];

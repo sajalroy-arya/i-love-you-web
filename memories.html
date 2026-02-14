@@ -77,21 +77,25 @@
         <p style="text-align: center; opacity: 0.7;">Hover to see what I remember...</p>
 
         <div class="gallery">
-            <!-- Memory 1 -->
+            <!-- Memory 1: Story Screenshot -->
             <div class="memory-card">
-                <div class="memory-img-placeholder">📸</div> <!-- Replace with <img> -->
+                <!-- Placeholder for Story Screenshot -->
+                <div class="memory-img-placeholder" id="mem1-img">📸</div>
+                <!-- If you have the image, use: <img src="assets/story_screenshot.jpg" style="width:100%; height:100%; object-fit:cover;"> -->
                 <div class="caption">
-                    <h3>That Trip</h3>
-                    <p>Remember when we got lost but didn't care?</p>
+                    <h3 id="mem1-title">Where it all began</h3>
+                    <p id="mem1-desc">The story reply that started everything.</p>
                 </div>
             </div>
 
-            <!-- Memory 2 -->
+            <!-- Memory 2: Instagram Chat -->
             <div class="memory-card">
-                <div class="memory-img-placeholder" style="filter: hue-rotate(45deg);">🥰</div>
+                <!-- Placeholder for Insta Chat -->
+                <div class="memory-img-placeholder" id="mem2-img" style="filter: hue-rotate(45deg);">💬</div>
+                <!-- If you have the image, use: <img src="assets/chat_screenshot.jpg" style="width:100%; height:100%; object-fit:cover;"> -->
                 <div class="caption">
-                    <h3>Silly Faces</h3>
-                    <p>You look cute even when you try not to.</p>
+                    <h3 id="mem2-title">Where we Fell</h3>
+                    <p id="mem2-desc">We didn't just like each other, we fell hard.</p>
                 </div>
             </div>
 
@@ -99,8 +103,8 @@
             <div class="memory-card">
                 <div class="memory-img-placeholder" style="filter: hue-rotate(90deg);">🌟</div>
                 <div class="caption">
-                    <h3>Star Gazing</h3>
-                    <p>The night the sky was jealous of your sparkle.</p>
+                    <h3 id="mem3-title">Star Gazing</h3>
+                    <p id="mem3-desc">The night the sky was jealous of your sparkle.</p>
                 </div>
             </div>
 
@@ -108,8 +112,8 @@
             <div class="memory-card">
                 <div class="memory-img-placeholder" style="filter: hue-rotate(135deg);">🎁</div>
                 <div class="caption">
-                    <h3>Surprise!</h3>
-                    <p>The look on your face was priceless.</p>
+                    <h3 id="mem4-title">Surprise!</h3>
+                    <p id="mem4-desc">The look on your face was priceless.</p>
                 </div>
             </div>
 
@@ -117,8 +121,8 @@
             <div class="memory-card">
                 <div class="memory-img-placeholder" style="filter: hue-rotate(180deg);">🍕</div>
                 <div class="caption">
-                    <h3>Late Night Pizza</h3>
-                    <p>Best dinner date ever.</p>
+                    <h3 id="mem5-title">Late Night Pizza</h3>
+                    <p id="mem5-desc">Best dinner date ever.</p>
                 </div>
             </div>
 
@@ -126,13 +130,14 @@
             <div class="memory-card">
                 <div class="memory-img-placeholder" style="filter: hue-rotate(220deg);">❤️</div>
                 <div class="caption">
-                    <h3>Just Us</h3>
-                    <p>My favorite place to be.</p>
+                    <h3 id="mem6-title">Just Us</h3>
+                    <p id="mem6-desc">My favorite place to be.</p>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- script src="js/admin.js"></script> Removed as per request -->
 </body>
 
 </html>

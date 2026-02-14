@@ -13,6 +13,29 @@
 
     <a href="dashboard.html" class="back-link">← Return to Now</a>
 
+    <style>
+        @keyframes diyaGlow {
+            0% {
+                text-shadow: 0 0 10px #ffcc00, 0 0 20px #ff6600;
+                transform: scale(1);
+            }
+
+            50% {
+                text-shadow: 0 0 20px #ffcc00, 0 0 30px #ff6600, 0 0 40px #ff3300;
+                transform: scale(1.1);
+            }
+
+            100% {
+                text-shadow: 0 0 10px #ffcc00, 0 0 20px #ff6600;
+                transform: scale(1);
+            }
+        }
+
+        .diya-glow {
+            animation: diyaGlow 2s infinite ease-in-out;
+            display: inline-block;
+        }
+    </style>
     <div class="timeline-wrapper">
         <h1 id="era-title">The Era of "Hi"</h1>
         <p id="era-date">Month 1</p>
@@ -29,19 +52,20 @@
             <div class="chat-bubble right" id="era-msg-me">
                 "For you? Always."
             </div>
-            <div class="music-note" id="era-song">
-                🎵 Now Playing: "Perfect" - Ed Sheeran
-            </div>
+            <!-- Hidden by default, improved replacement for song if needed, or keeping it -->
+            <div class="music-note" id="era-song" style="display:none;"></div>
         </div>
 
         <!-- The Slider -->
         <div class="slider-container">
-            <input type="range" min="0" max="3" value="0" steps="1" id="time-slider">
+            <input type="range" min="0" max="5" value="0" steps="1" id="time-slider">
             <div class="ticks">
-                <span>Start</span>
-                <span>The Middle</span>
-                <span>Now</span>
-                <span>Forever</span>
+                <span>1</span>
+                <span>2</span>
+                <span>3</span>
+                <span>4</span>
+                <span>5</span>
+                <span>6</span>
             </div>
         </div>
     </div>

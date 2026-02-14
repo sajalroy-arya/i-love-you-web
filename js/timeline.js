@@ -1,40 +1,58 @@
 
 const ERAS = [
     {
-        title: "The Meeting",
-        date: "The Beginning",
+        title: "A Random Comment.",
+        date: "",
         bg: "#1a1a2e",
-        photo: "👀",
-        herMsg: "Do I know you?",
-        meMsg: "Not yet, but you're about to.",
-        song: "🎵 'Strangers' - Halsey"
+        photo: "💬",
+        herMsg: "We didn’t meet in real life. We met in a comment section.",
+        meMsg: "Two strangers replying a little too much.",
+        id: "card1"
     },
     {
-        title: "The Honeymoon",
-        date: "Month 6",
-        bg: "#5c2a2a",
-        photo: "🥰",
-        herMsg: "I miss you already.",
-        meMsg: "I just left 5 minutes ago!",
-        song: "🎵 'Just the Way You Are' - Bruno Mars"
+        title: "We Didn’t Understand It Yet.",
+        date: "",
+        bg: "#2b2b40",
+        photo: "🤔",
+        herMsg: "We liked each other. Then we got confused.",
+        meMsg: "But something kept pulling us back. Something shifted.",
+        id: "card2"
     },
     {
-        title: "The Deep Love",
-        date: "Present Day",
-        bg: "#0f3460",
-        photo: "💏",
-        herMsg: "You're my home.",
-        meMsg: "And you're my whole world.",
-        song: "🎵 'Perfect' - Ed Sheeran"
+        title: "“Where can I get this barfi?”",
+        date: "",
+        bg: "#3e3e55",
+        photo: "🍬",
+        herMsg: "“Come to Katihar.”",
+        meMsg: "I still think that was your smoothest line",
+        id: "card3"
     },
     {
-        title: "The Destiny",
-        date: "The Future",
+        title: "“Diwali 2025.”",
+        date: "",
+        bg: "#502a2a",
+        photo: "🪔",
+        herMsg: "On laxmi pooja.",
+        meMsg: "I got my Laxmi.",
+        id: "card4"
+    },
+    {
+        title: "“2:45 AM.”",
+        date: "28th October 2025",
         bg: "#16213e",
-        photo: "💍",
-        herMsg: "For the rest of my life.",
-        meMsg: "And even after that.",
-        song: "🎵 'A Thousand Years' - Christina Perri"
+        photo: "🌙",
+        herMsg: "2:45 AM",
+        meMsg: "We stopped being almost.",
+        id: "card5"
+    },
+    {
+        title: "“Still Choosing You.”",
+        date: "",
+        bg: "#0f3460",
+        photo: "❤️",
+        herMsg: "Not because it’s perfect. Not because it’s easy.",
+        meMsg: "But because it’s you.",
+        id: "card6"
     }
 ];
 
@@ -48,7 +66,16 @@ function updateEra() {
     // Update Content
     document.getElementById('era-title').innerText = era.title;
     document.getElementById('era-date').innerText = era.date;
-    document.getElementById('era-photo').innerText = era.photo;
+
+    const photoEl = document.getElementById('era-photo');
+    photoEl.innerText = era.photo;
+
+    // Add glowing effect for Card 4
+    if (era.id === 'card4') {
+        photoEl.classList.add('diya-glow');
+    } else {
+        photoEl.classList.remove('diya-glow');
+    }
 
     // Update Chat Messages (Reset animation)
     const herBubble = document.getElementById('era-msg-her');
@@ -59,13 +86,13 @@ function updateEra() {
 
     herBubble.offsetHeight; /* trigger reflow */
 
-    herBubble.innerText = `"${era.herMsg}"`;
-    meBubble.innerText = `"${era.meMsg}"`;
+    herBubble.innerText = era.herMsg;
+    meBubble.innerText = era.meMsg;
 
     herBubble.style.animation = 'popIn 0.5s forwards 0.2s';
     meBubble.style.animation = 'popIn 0.5s forwards 0.6s';
 
-    document.getElementById('era-song').innerHTML = era.song;
+    // document.getElementById('era-song').innerHTML = era.song; // removed song as not requested
 
     // Change Theme
     document.body.style.background = era.bg;

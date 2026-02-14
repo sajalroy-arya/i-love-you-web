@@ -93,7 +93,9 @@
 
         <header class="dashboard-header" style="margin-top: 40px;">
             <h1>Welcome Home, Love</h1>
-            <p>Our Digital Universe</p>
+            <p>Our Digital Universe | <a href="dates.html" onclick="createLoveBurst();"
+                    style="text-decoration: none; color: inherit; opacity: 0.8; cursor: pointer; font-weight: bold;">I
+                    Love You ❤️</a></p>
         </header>
 
         <div class="grid-container">
@@ -209,27 +211,27 @@
                 <p>Pray/Wish/Peace.</p>
             </a>
 
-            <!-- 17. The Vent (New) -->
-            <a href="vent.html" class="glass-card card-theme-red">
-                <div class="card-icon">🗣️</div>
-                <h3>The Vent</h3>
-                <p>Scream into the void.</p>
-            </a>
+            <!-- Vent Removed -->
+        </div>
+
+        <div
+            style="text-align: center; margin-top: 50px; opacity: 0.5; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">
+            the Universe Of Sanam
         </div>
     </div>
 
-    <!-- Floating Reason Button -->
-    <div id="reason-btn-float" onclick="document.getElementById('reason-modal').style.display='flex'">
+    <!-- Floating Reason Button (Updated) -->
+    <div id="reason-btn-float" onclick="showRandomLine()">
         💌
     </div>
 
-    <!-- Reasons Modal -->
-    <div id="reason-modal" class="modal">
-        <div class="modal-content">
+    <!-- Simple Line Modal -->
+    <div id="line-modal" class="modal">
+        <div class="modal-content" style="text-align: center;">
             <span class="close-modal"
-                onclick="document.getElementById('reason-modal').style.display='none'">&times;</span>
-            <div id="reason-text">...</div>
-            <button id="new-reason-btn" class="btn" onclick="showReason()">One More Reason</button>
+                onclick="document.getElementById('line-modal').style.display='none'">&times;</span>
+            <p id="random-line"
+                style="font-size: 1.5rem; color: var(--color-pink); font-family: 'Dancing Script', cursive;">...</p>
         </div>
     </div>
 
@@ -265,7 +267,26 @@
     </div>
 
     <script src="js/timer.js"></script>
-    <script src="js/reasons.js"></script>
+    <!-- script src="js/reasons.js"></script> Replaced by inline logic below -->
+
+    <script>
+        const loveLines = [
+            "You are my favorite notification.",
+            "I look at you and I see my whole world.",
+            "My heart beats a little faster when I see your name.",
+            "You make even the boring days feel special.",
+            "I just wanted to say... I love you.",
+            "You are the best decision I ever made.",
+            "Everything is better with you.",
+            "I'm so lucky you're mine."
+        ];
+
+        function showRandomLine() {
+            const line = loveLines[Math.floor(Math.random() * loveLines.length)];
+            document.getElementById('random-line').innerText = line;
+            document.getElementById('line-modal').style.display = 'flex';
+        }
+    </script>
 
     <!-- Love Tree Logic -->
     <script>
