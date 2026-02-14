@@ -1,6 +1,6 @@
 
 // Set the date we started dating (Year, Month (0-11), Day)
-const startDate = new Date(2025, 9, 28, 14, 45); // Oct 28, 2025, 02:45 PM (Month is 0-indexed) // Example: Feb 14, 2023
+const startDate = new Date(2025, 9, 28, 2, 45); // Oct 28, 2025, 02:45 AM (Month is 0-indexed)
 
 function updateTimer() {
     const now = new Date();

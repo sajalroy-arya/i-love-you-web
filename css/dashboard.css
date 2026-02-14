@@ -346,3 +346,50 @@
 #reason-btn-float:hover {
     transform: scale(1.1) rotate(10deg);
 }
+
+/* Cute Beating Music Player */
+.music-player {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    animation: lubdub 2s infinite ease-in-out;
+    /* Match the header rhythm */
+    transition: transform 0.3s;
+}
+
+.music-player:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.music-player .icon {
+    font-size: 1.5rem;
+    animation: spinSlow 5s linear infinite;
+}
+
+@keyframes spinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.music-player span {
+    color: #fff;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}

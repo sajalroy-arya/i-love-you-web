@@ -37,9 +37,168 @@
         </div>
     </div>
 
+    <!-- Entrance Screen -->
+    <div id="entrance-screen">
+        <div class="gift-container" onclick="openUniverse()">
+            <div class="ribbon"></div>
+            <div class="ribbon-horizontal"></div>
+            <div class="box-lid"></div>
+            <div class="box-body">
+                <span>Click to Open</span>
+            </div>
+        </div>
+        <h2 id="loading-text"
+            style="opacity: 0; margin-top: 20px; font-family: 'Dancing Script', cursive; color: #ff99cc;">Loading our
+            universe...</h2>
+    </div>
+
     <!-- Hidden Secrets Script -->
     <script src="js/secrets.js"></script>
     <script src="js/mood.js"></script>
+
+    <style>
+        /* Entrance Styles */
+        #entrance-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.5s ease;
+        }
+
+        .gift-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.05);
+        }
+
+        .box-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff0066, #cc0052);
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 0, 102, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+        }
+
+        .ribbon {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #ffd700;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .ribbon::before,
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            width: 60px;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        .ribbon::before {
+            left: -40px;
+            transform: rotate(-20deg);
+        }
+
+        .ribbon::after {
+            right: -40px;
+            transform: rotate(20deg);
+        }
+
+        .ribbon-horizontal {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: #ffd700;
+        }
+
+        /* Animation Classes */
+        .untied {
+            animation: undoRibbon 1s forwards;
+        }
+
+        @keyframes undoRibbon {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.2) rotate(10deg);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(2) translateY(-100px);
+                opacity: 0;
+            }
+        }
+
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+
+    <script>
+        function openUniverse() {
+            const gift = document.querySelector('.gift-container');
+            const text = document.getElementById('loading-text');
+            const screen = document.getElementById('entrance-screen');
+
+            // 1. Untie Animation
+            gift.classList.add('untied');
+
+            // 2. Show text
+            setTimeout(() => {
+                text.style.transition = "opacity 1s";
+                text.style.opacity = "1";
+            }, 500);
+
+            // 3. Fade out screen
+            setTimeout(() => {
+                screen.classList.add('fade-out');
+            }, 2500);
+
+            // 4. Remove from DOM
+            setTimeout(() => {
+                screen.style.display = 'none';
+            }, 4000);
+        }
+    </script>
 </body>
 
 </html>
