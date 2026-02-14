@@ -262,6 +262,8 @@
     </div>
 
     <script src="js/timer.js"></script>
+    <script src="js/music-manager.js"></script>
+    <script src="js/dashboard-fix.js"></script>
     <!-- script src="js/reasons.js"></script> Replaced by inline logic below -->
 
     <script>
@@ -280,6 +282,7 @@
             const line = loveLines[Math.floor(Math.random() * loveLines.length)];
             document.getElementById('random-line').innerText = line;
             document.getElementById('line-modal').style.display = 'flex';
+            document.querySelector('.logout-btn').style.display = 'none'; // Hide lock button
         }
     </script>
 
@@ -294,6 +297,7 @@
         // Open Modal
         timerBtn.addEventListener('click', () => {
             treeModal.style.display = 'flex';
+            document.querySelector('.logout-btn').style.display = 'none'; // Hide lock button
             updateTree();
         });
 
@@ -352,6 +356,7 @@
             });
         });
     </script>
-<script src="js/music-manager.js"></script></body>
+    <script src="js/music-manager.js"></script>
+</body>
 
 </html>
