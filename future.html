@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Future Engine 🔮</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/future.css">
+</head>
+
+<body>
+
+    <!-- Dynamic Background Layer -->
+    <div id="dynamic-bg" class="bg-layer default-bg"></div>
+    <div class="overlay"></div>
+
+    <a href="dashboard.html" class="back-link">← Return to Now</a>
+
+    <div class="future-container">
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div id="question-box" class="fade-in">
+            <h2 id="question-text">Initialize Simulation...</h2>
+            <div class="options-grid" id="options-container">
+                <!-- Options injected by JS -->
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-box" style="display: none;">
+            <div class="result-card glass-panel">
+                <div class="result-header">
+                    <h1>Timeline Generated #829</h1>
+                    <span class="compatibility-badge">Match: 98.4%</span>
+                </div>
+
+                <div class="result-body">
+                    <div id="cinematic-text" class="typing-text"></div>
+
+                    <div class="ai-analysis">
+                        <h3>🤖 AI Analysis</h3>
+                        <p id="analysis-text">Calculating probability...</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn primary" onclick="restart()">Reroll Destiny 🎲</button>
+                    <button class="btn secondary" onclick="location.href='dashboard.html'">Accept Reality ✅</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/future.js"></script>
+</body>
+
+</html>

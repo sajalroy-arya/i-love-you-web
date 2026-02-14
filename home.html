@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Home 🏡</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background Music (Hidden but controllable) -->
+    <audio id="bg-music" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="room-container">
+
+        <div class="header-overlay">
+            <h1>Welcome Home</h1>
+            <p>Click on the objects to explore our life.</p>
+        </div>
+
+        <!-- Hotspots -->
+
+        <!-- 1. The Desk -> Letters -->
+        <a href="letters.html" class="hotspot desk-spot" data-label="The Letter Desk 💌">
+            <div class="pulse-ring"></div>
+        </a>
+
+        <!-- 2. Laptop -> Future Simulator -->
+        <a href="future.html" class="hotspot laptop-spot" data-label="Future Simulator 🔮">
+            <div class="pulse-ring"></div>
+        </a>
+
+        <!-- 3. Photo Frame -> Memories -->
+        <a href="memories.html" class="hotspot frame-spot" data-label="Memories 📸">
+            <div class="pulse-ring"></div>
+        </a>
+
+        <!-- 4. Calendar -> Timeline -->
+        <a href="timeline.html" class="hotspot calendar-spot" data-label="Timeline ⏳"></a>
+
+        <!-- 5. Mirror -> Truth -->
+        <a href="truth.html" class="hotspot mirror-spot" data-label="The Truth 👁️"></a>
+
+        <!-- 6. Safebox -> Vault -->
+        <a href="vault.html" class="hotspot safe-spot" data-label="The Vault 🔒"></a>
+
+        <!-- 7. Bed/Pillow -> Comfort (Left side) -->
+        <a href="comfort.html" class="hotspot bed-spot" data-label="Comfort Space ☁️"></a>
+
+        <!-- 8. Red Envelope (Under Pillow) -> Naughty Deck -->
+        <a href="intimate.html" class="hotspot envelope-spot" data-label="For Your Eyes Only 😈"></a>
+
+        <!-- 9. Game Controller -> Mini Games -->
+        <a href="games.html" class="hotspot game-spot" data-label="Play Games 🎮"></a>
+
+        <!-- 10. Phone -> AI Chat -->
+        <a href="chat.html" class="hotspot phone-spot" data-label="Talk to Sajal 2.0 🤖"></a>
+
+        <!-- 11. Book -> Our Story -->
+        <a href="storyboard.html" class="hotspot book-spot" data-label="Our Story 📖"></a>
+
+        <!-- 12. Warranty Paper -> Warranty -->
+        <a href="warranty.html" class="hotspot paper-spot" data-label="Warranty Contract 🛡️"></a>
+
+        <!-- 13. Magnifying Glass -> The Hunt -->
+        <a href="layers.html" class="hotspot glass-spot" data-label="Find Secrets 🕵️‍♀️"></a>
+
+        <!-- 14. Radio -> Music Toggle -->
+        <div class="hotspot radio-spot" onclick="toggleMusic()" data-label="Toggle Music 🎵">
+            <div class="music-wave" style="display:none;"></div>
+        </div>
+
+        <!-- 15. The Void (Trash Can/Dark Corner) -->
+        <a href="void.html" class="hotspot void-spot" data-label="..."></a>
+
+    </div>
+
+    <!-- Relationship Timer Overlay (Subtle) -->
+    <div class="timer-badge" id="timer-badge">
+        Together for <span id="days-count">0</span> Days
+    </div>
+
+    <script src="js/home.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,279 @@
+/* Living Room Styles */
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    font-family: 'Outfit', sans-serif;
+    color: white;
+    overflow: hidden;
+    /* Prevent scroll, treat like a game scene */
+    height: 100vh;
+    width: 100vw;
+}
+
+.room-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* 
+       Using a specific cozy room image. 
+       If you want to change this, use an image with distinct objects like bed, desk, etc.
+    */
+    background-image: url('https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.8);
+    /* Vignette */
+}
+
+/* Overlay for text readability */
+.header-overlay {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.header-overlay h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.header-overlay p {
+    margin: 5px 0 0;
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+/* Hotspots */
+.hotspot {
+    position: absolute;
+    border-radius: 50%;
+    /* Debug styling, or make invisible typically */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    /* transform: scale(1); */
+
+    /* Debug/Dev visual - remove background to make invisible later, 
+       but keep rgba for slight highlight */
+    background: rgba(255, 255, 255, 0.0);
+}
+
+.hotspot:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    /* transform: scale(1.05); */
+}
+
+/* Tooltip implementation */
+.hotspot::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 5px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hotspot:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-15px);
+}
+
+/* Pulsing Ring for important items */
+.pulse-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Positioning - Based on the specific Unsplash Image 
+   (Bed left, Desk right, Shelf top) */
+
+/* 1. Desk (Letters) - Right side desk area */
+.desk-spot {
+    top: 55%;
+    right: 15%;
+    width: 20%;
+    height: 15%;
+    border-radius: 10px;
+}
+
+/* 2. Laptop (Future) - On the desk */
+.laptop-spot {
+    top: 52%;
+    right: 25%;
+    width: 8%;
+    height: 8%;
+    border-radius: 5px;
+}
+
+/* 3. Photo Frame (Memories) - Shelf top right */
+.frame-spot {
+    top: 25%;
+    right: 15%;
+    width: 6%;
+    height: 8%;
+    border-radius: 2px;
+}
+
+/* 4. Calendar (Timeline) - Wall top center/right */
+.calendar-spot {
+    top: 20%;
+    right: 35%;
+    width: 8%;
+    height: 10%;
+    border-radius: 2px;
+}
+
+/* 5. Mirror (Truth) - Not in image, mapping to Window or empty wall space */
+.mirror-spot {
+    top: 20%;
+    left: 40%;
+    width: 10%;
+    height: 15%;
+}
+
+/* 6. Safe (Vault) - Under desk */
+.safe-spot {
+    bottom: 10%;
+    right: 15%;
+    width: 8%;
+    height: 10%;
+}
+
+/* 7. Bed (Comfort) - Left side massive area */
+.bed-spot {
+    top: 50%;
+    left: 0;
+    width: 40%;
+    height: 40%;
+}
+
+/* 8. Envelope (Intimate) - On the bed */
+.envelope-spot {
+    top: 65%;
+    left: 20%;
+    width: 5%;
+    height: 4%;
+    background: rgba(255, 0, 0, 0.1);
+    border-radius: 2px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 9. Game Controller (Games) - Floor */
+.game-spot {
+    bottom: 15%;
+    left: 30%;
+    width: 6%;
+    height: 5%;
+}
+
+/* 10. Phone (Chat) - Bedside table (implied) or bed */
+.phone-spot {
+    top: 60%;
+    left: 5%;
+    width: 4%;
+    height: 6%;
+}
+
+/* 11. Book (Story) - Shelf */
+.book-spot {
+    top: 26%;
+    right: 25%;
+    width: 3%;
+    height: 7%;
+}
+
+/* 12. Warranty - Wall */
+.paper-spot {
+    top: 35%;
+    right: 45%;
+    width: 4%;
+    height: 5%;
+}
+
+/* 13. Glass (Hunt) - Desk drawer / floor */
+.glass-spot {
+    bottom: 5%;
+    right: 30%;
+    width: 5%;
+    height: 5%;
+}
+
+/* 14. Radio (Music) - Shelf */
+.radio-spot {
+    top: 15%;
+    right: 10%;
+    width: 8%;
+    height: 6%;
+}
+
+/* 15. Void (Dark Corner) - Top Left */
+.void-spot {
+    top: 0;
+    left: 0;
+    width: 15%;
+    height: 15%;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Timer Badge */
+.timer-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+    backdrop-filter: blur(5px);
+}

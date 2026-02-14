@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hunt 🕵️‍♀️</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #1a1a1d;
+            color: #c3073f;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .layer-container {
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #c3073f;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .layer {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .layer.locked {
+            filter: grayscale(1);
+            opacity: 0.7;
+        }
+
+        .layer.unlocked {
+            border-color: #4ef037;
+            background: rgba(78, 240, 55, 0.1);
+            color: #4ef037;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #666;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-family: inherit;
+            width: 80%;
+            margin-top: 10px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #c3073f;
+        }
+
+        .hint {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .reward {
+            display: none;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="dashboard.html" style="position: absolute; top: 20px; left: 20px; color: #666; text-decoration: none;">←
+        Abort Mission</a>
+
+    <div class="layer-container">
+        <h1>Clearance Levels</h1>
+
+        <!-- Layer 1 -->
+        <div class="layer" id="layer1">
+            <h3>Level 1: The Mind</h3>
+            <span class="hint">Hidden inside the book I gave you. Page 143.</span>
+            <input type="text" placeholder="Enter Code" oninput="checkCode(1, this.value)">
+            <div class="reward" id="reward1">🔓 UNLOCKED: "I loved you before I met you."</div>
+        </div>
+
+        <!-- Layer 2 -->
+        <div class="layer locked" id="layer2">
+            <h3>Level 2: The Journey</h3>
+            <span class="hint">Check the hidden pocket of your favorite bag.</span>
+            <input type="text" placeholder="Enter Code" oninput="checkCode(2, this.value)" disabled>
+            <div class="reward" id="reward2">🔓 UNLOCKED: <a href="storyboard.html" style="color: inherit;">The Full
+                    Storyboard</a></div>
+        </div>
+
+        <!-- Layer 3 -->
+        <div class="layer locked" id="layer3">
+            <h3>Level 3: The Soul</h3>
+            <span class="hint">Under the plant pot on the balcony.</span>
+            <input type="text" placeholder="Enter Code" oninput="checkCode(3, this.value)" disabled>
+            <div class="reward" id="reward3">🔓 UNLOCKED: <button onclick="playConfession()">Play Audio Confession
+                    🎙️</button></div>
+        </div>
+    </div>
+
+    <script src="js/layers.js"></script>
+</body>
+
+</html>

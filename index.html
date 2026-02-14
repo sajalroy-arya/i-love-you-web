@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sajal & Maneef's World ❤️</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mood.css">
+</head>
+
+<body>
+
+    <!-- Background Blobs -->
+    <div class="blob blob-1 floating"></div>
+    <div class="blob blob-2 floating" style="animation-delay: -2s;"></div>
+
+    <div class="mood-container">
+        <h1>How are you feeling right now?</h1>
+        <p style="opacity: 0.7; margin-bottom: 30px;">Be honest. I'm listening.</p>
+
+        <div class="mood-selection">
+            <div class="mood-btn happy" onclick="selectMood('happy')">
+                <span class="icon">😊</span>
+                <h3>Happy</h3>
+            </div>
+
+            <div class="mood-btn sad" onclick="selectMood('sad')">
+                <span class="icon">☁️</span>
+                <h3>Heavy / Sad</h3>
+            </div>
+
+            <div class="mood-btn angry" onclick="selectMood('angry')">
+                <span class="icon">🔥</span>
+                <h3>Mad at You</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Secrets Script -->
+    <script src="js/secrets.js"></script>
+    <script src="js/mood.js"></script>
+</body>
+
+</html>

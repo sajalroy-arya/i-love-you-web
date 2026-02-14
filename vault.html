@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vault 🔒</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .vault-container {
+            border: 2px solid #333;
+            padding: 50px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .lock-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .countdown {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 2rem;
+            color: var(--color-red);
+            margin: 20px 0;
+        }
+
+        .secret-content {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 2s forwards;
+        }
+
+        .btn-reveal {
+            background: var(--color-red);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+            /* Shown only when unlocked */
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="dashboard.html" style="position: absolute; top: 20px; left: 20px; color: #666; text-decoration: none;">←
+        Leave</a>
+
+    <div class="vault-container">
+        <div class="lock-icon">🔒</div>
+        <h1>Time Capsule</h1>
+        <p>This message is locked until <span id="target-date">Valentine's Day 2027</span>.</p>
+
+        <div class="countdown" id="timer">Loading...</div>
+
+        <button class="btn-reveal" id="unlock-btn" onclick="reveal()">OPEN VAULT</button>
+
+        <div class="secret-content" id="secret">
+            <h2>Surprise! 🎉</h2>
+            <p>I booked us tickets to Paris. Check your email.</p>
+            <p>(Or insert whatever big reveal you want here!)</p>
+        </div>
+    </div>
+
+    <script>
+        // Set your target date here!
+        const TARGET_DATE = new Date("February 14, 2027 00:00:00").getTime();
+
+        // For testing purposes, uncomment this to set it to 5 seconds from now:
+        // const TARGET_DATE = new Date().getTime() + 5000;
+
+        const timerEl = document.getElementById('timer');
+        const unlockBtn = document.getElementById('unlock-btn');
+
+        const interval = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = TARGET_DATE - now;
+
+            if (distance < 0) {
+                clearInterval(interval);
+                timerEl.innerText = "UNLOCKED";
+                timerEl.style.color = "#4ef037"; // Green
+                document.querySelector('.lock-icon').innerText = "🔓";
+                unlockBtn.style.display = "inline-block";
+            } else {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                timerEl.innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            }
+        }, 1000);
+
+        function reveal() {
+            document.getElementById('secret').style.display = 'block';
+            unlockBtn.style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

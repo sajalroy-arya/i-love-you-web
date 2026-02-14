@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Void 🌑</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #000;
+            color: #444;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 50px;
+        }
+
+        .timeline {
+            border-left: 1px solid #222;
+            padding-left: 20px;
+            text-align: left;
+            max-width: 400px;
+        }
+
+        .event {
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeIn 3s forwards;
+        }
+
+        .date {
+            color: #333;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .desc {
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            color: #555;
+            border-bottom: 1px dotted #333;
+        }
+
+        .final-msg {
+            margin-top: 60px;
+            color: #fff;
+            opacity: 0;
+            animation: fadeIn 3s forwards 4s;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            color: var(--color-red);
+            text-decoration: none;
+            border: 1px solid var(--color-red);
+            padding: 10px 20px;
+            border-radius: 5px;
+            opacity: 0;
+            animation: fadeIn 2s forwards 6s;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--color-red);
+            color: white;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Timeline B (No Her)</h1>
+
+    <div class="timeline">
+        <div class="event" style="animation-delay: 0.5s;">
+            <span class="date">Oct 14, 2023</span>
+            <span class="desc">I went to that coffee shop. Sat alone. Read a book. Went home. <span
+                    class="highlight">Silence.</span></span>
+        </div>
+
+        <div class="event" style="animation-delay: 1.5s;">
+            <span class="date">Feb 14, 2024</span>
+            <span class="desc">Worked late. Ordered takeout. Watched a movie I didn't like. Slept early.</span>
+        </div>
+
+        <div class="event" style="animation-delay: 2.5s;">
+            <span class="date">Today</span>
+            <span class="desc">My phone gallery is empty. My heart is safe, but it's cold.</span>
+        </div>
+    </div>
+
+    <div class="final-msg">
+        <h2>This reality felt incomplete.</h2>
+        <p>Thank god I'm in Timeline A.</p>
+    </div>
+
+    <a href="dashboard.html" class="back-btn">Return to Timeline A</a>
+
+</body>
+
+</html>

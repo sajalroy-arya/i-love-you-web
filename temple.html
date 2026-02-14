@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Temple of Us 🌸</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/temple.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Back Button (Fixed Z-Index) -->
+    <a href="dashboard.html" class="back-link" style="z-index: 3000;">← Return Home</a>
+
+    <!-- Scenery -->
+    <div class="scenery-container">
+        <div class="blossom-tree left">🌳🌸</div>
+        <div class="blossom-tree right">🌸🌳</div>
+        <div class="lake">
+            <div class="reflection"></div>
+        </div>
+    </div>
+
+    <div class="temple-container">
+
+        <div class="diya-container">
+            <div class="diya-base"></div>
+            <div class="diya-flame"></div>
+            <div class="diya-glow"></div>
+        </div>
+
+        <h1>The Temple of Sajal & Maneef</h1>
+        <p>A quiet place for our wishes.</p>
+
+        <div class="prayer-input-area">
+            <div id="wish-counter-display" style="font-size: 3rem; color: #ffbf00; margin-bottom: 20px;">0</div>
+            <p style="font-size: 0.9rem; opacity: 0.7;">Wishes Made</p>
+            <button class="btn-pray" onclick="makeWish()">✨ Make a Wish ✨</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Load Wish Count
+        let wishCount = parseInt(localStorage.getItem('wishCount') || '0');
+        const display = document.getElementById('wish-counter-display');
+        display.innerText = wishCount;
+
+        function makeWish() {
+            wishCount++;
+            localStorage.setItem('wishCount', wishCount);
+
+            // Animate Counter
+            display.innerText = wishCount;
+            display.style.transform = "scale(1.5)";
+            setTimeout(() => display.style.transform = "scale(1)", 200);
+
+            // Visual Effect: Floating Sparkle
+            createSparkle();
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.innerText = '✨';
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = '50%';
+            sparkle.style.top = '50%';
+            sparkle.style.fontSize = '2rem';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.animation = 'floatUp 2s ease-out forwards';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        // Add floatUp animation dynamically
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes floatUp {
+                0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+                100% { transform: translate(-50%, -150px) scale(2); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,208 @@
+/* Intimate Theme Styles */
+
+body {
+    background: radial-gradient(circle at center, #2b0505 0%, #000000 100%);
+    color: #ffcccc;
+    overflow: hidden;
+}
+
+.back-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-size: 0.9rem;
+    z-index: 100;
+}
+
+.game-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.glow-text {
+    font-family: 'Dancing Script', cursive;
+    color: #ff0000;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.4);
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 3rem;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Card Styles */
+.deck-area {
+    width: 300px;
+    height: 450px;
+    position: relative;
+    cursor: pointer;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-back {
+    background: linear-gradient(135deg, #1a0000 0%, #4a0000 100%);
+    border: 2px solid #ff0000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image: repeating-linear-gradient(45deg,
+            rgba(0, 0, 0, 0.1),
+            rgba(0, 0, 0, 0.1) 10px,
+            rgba(0, 0, 0, 0.2) 10px,
+            rgba(0, 0, 0, 0.2) 20px);
+}
+
+.card-back .center-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+}
+
+.card-face {
+    background: white;
+    color: #2b0505;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    text-align: center;
+    border: 8px solid white;
+    backface-visibility: hidden;
+    transform: rotateY(0deg);
+    /* Start visible when active */
+}
+
+/* Categories */
+.card-face[data-type="tease"] {
+    border-color: #ff9900;
+}
+
+.card-face[data-type="passion"] {
+    border-color: #ff0066;
+}
+
+.card-face[data-type="wild"] {
+    border-color: #9900ff;
+    background: linear-gradient(135deg, #fff 0%, #f0f0ff 100%);
+}
+
+.card-category {
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    color: #888;
+}
+
+.card-face[data-type="tease"] .card-category {
+    color: #ff9900;
+}
+
+.card-face[data-type="passion"] .card-category {
+    color: #ff0066;
+}
+
+.card-face[data-type="wild"] .card-category {
+    color: #9900ff;
+}
+
+.card-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-content .icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-content p {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.btn-small {
+    background: #000;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: auto;
+}
+
+/* Animations */
+.stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 2rem;
+    opacity: 0.7;
+}
+
+.stat-item {
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot.tease {
+    background: #ff9900;
+}
+
+.dot.passion {
+    background: #ff0066;
+}
+
+.dot.wild {
+    background: #9900ff;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}

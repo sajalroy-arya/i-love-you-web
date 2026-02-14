@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sanctuary 🏔️</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sanctuary.css">
+</head>
+
+<body>
+
+    <!-- Background Layers (Parallax) -->
+    <div class="parallax-layer bg-sky"></div>
+    <div class="parallax-layer bg-mountains"></div>
+    <div class="parallax-layer bg-trees"></div>
+    <div class="parallax-layer bg-ground" id="ground-layer">
+        <!-- Placed items will appear here -->
+    </div>
+
+    <!-- Weather Effects -->
+    <div class="snow-container"></div>
+
+    <!-- UI Overlay -->
+    <div class="ui-overlay">
+        <div class="top-bar">
+            <a href="dashboard.html" class="back-link">← Home</a>
+            <div class="currency">
+                <span id="stardust-count">0</span> ✨ Star Dust
+            </div>
+        </div>
+
+        <div class="bottom-bar">
+            <button class="action-btn" onclick="openShop()">🛍️ Spirit Shop</button>
+            <button class="action-btn" onclick="openImport()">📥 Import Memory</button>
+        </div>
+    </div>
+
+    <!-- Shop Modal -->
+    <div id="shop-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal" onclick="closeModal('shop-modal')">&times;</span>
+            <h2>Spirit Shop</h2>
+            <p>Exchange Star Dust to leave a mark.</p>
+            <div class="shop-grid">
+                <div class="shop-item" onclick="buyItem('lantern', 50)">
+                    <div class="icon">🏮</div>
+                    <h3>Sky Lantern</h3>
+                    <p>For wishes & dreams.</p>
+                    <button class="buy-btn">50 ✨</button>
+                </div>
+                <div class="shop-item" onclick="buyItem('capsule', 100)">
+                    <div class="icon">💊</div>
+                    <h3>Time Capsule</h3>
+                    <p>Buried memories.</p>
+                    <button class="buy-btn">100 ✨</button>
+                </div>
+                <div class="shop-item" onclick="buyItem('flag', 150)">
+                    <div class="icon">🚩</div>
+                    <h3>Prayer Flag</h3>
+                    <p>Peace & Protection.</p>
+                    <button class="buy-btn">150 ✨</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Writing Modal -->
+    <div id="write-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal" onclick="closeModal('write-modal')">&times;</span>
+            <h2 id="write-title">Write your Memory</h2>
+            <textarea id="memory-text" placeholder="Pour your heart out here..."></textarea>
+            <button class="btn" onclick="placeItem()">Place in Sanctuary</button>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="import-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal" onclick="closeModal('import-modal')">&times;</span>
+            <h2>Import a Memory</h2>
+            <p>Enter the Spirit Code shared by your partner.</p>
+            <input type="text" id="import-code" placeholder="Example: LANTERN-123...">
+            <button class="btn" onclick="importMemory()">Manifest</button>
+        </div>
+    </div>
+
+    <!-- View Memory Modal -->
+    <div id="view-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal" onclick="closeModal('view-modal')">&times;</span>
+            <div class="memory-icon" id="view-icon"></div>
+            <p id="view-date" style="font-size: 0.8rem; opacity: 0.7;"></p>
+            <p id="view-text" class="handwritten-text"></p>
+            <div id="share-section">
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+                <p style="font-size: 0.9rem;">Share this Spirit Code:</p>
+                <code id="view-code" onclick="copyCode()"></code>
+                <p id="copy-msg" style="font-size: 0.8rem; color: var(--color-yellow); display: none;">Copied!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/sanctuary.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Shared World - A Love Sanctuary</title>
+    <link rel="stylesheet" href="css/style.css"> <!-- Base styles if any -->
+    <link rel="stylesheet" href="css/game.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Dancing+Script:wght@600&display=swap"
+        rel="stylesheet">
+
+    <!-- Import Maps for Three.js and Addons -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "playroomkit": "https://unpkg.com/playroomkit@0.0.17/multiplayer.js"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="game-ui">
+        <div id="connection-status">Connecting to our world...</div>
+
+        <!-- Experience Overlay -->
+        <div id="overlay" class="hidden">
+            <div class="dialog-box">
+                <h2 id="dialog-title">Welcome</h2>
+                <p id="dialog-text">Waiting for your partner...</p>
+                <div id="dialog-options"></div>
+            </div>
+        </div>
+
+        <!-- Reconnection Bridge UI -->
+        <div id="reconnection-ui" class="hidden">
+            <div class="heart-container">
+                <div class="heart"></div>
+            </div>
+            <h3>Bridge the Gap</h3>
+            <p id="question-text">How are you feeling right now?</p>
+            <input type="text" id="answer-input" placeholder="Type your answer...">
+            <button id="send-answer">Send to Her</button>
+        </div>
+    </div>
+
+    <!-- Game Canvas container -->
+    <div id="canvas-container"></div>
+
+    <!-- Main Game Scripts -->
+    <script type="module" src="js/game/main.js"></script>
+</body>
+
+</html>

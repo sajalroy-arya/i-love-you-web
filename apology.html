@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Am Sorry 🥺</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mood.css">
+</head>
+
+<body class="mood-angry">
+    <div class="container mood-container">
+        <h1>I messed up, didn't I?</h1>
+        <p>You have every right to be mad. I am an idiot sometimes.</p>
+
+        <div class="ego-box" onclick="punchEgo()">
+            <div id="ego-face">🤡</div>
+            <p>Tap to Punch My Ego</p>
+            <div id="hits">hits: 0</div>
+        </div>
+
+        <div class="options">
+            <a href="warranty.html" class="btn btn-red">Redeem Apology Coupon</a>
+            <a href="dashboard.html" class="btn btn-outline">I forgive you (Go Home)</a>
+        </div>
+    </div>
+
+    <script>
+        let hits = 0;
+        function punchEgo() {
+            hits++;
+            document.getElementById('hits').innerText = `hits: ${hits}`;
+            const face = document.getElementById('ego-face');
+            face.style.transform = `scale(0.9) rotate(${Math.random() * 20 - 10}deg)`;
+            setTimeout(() => face.style.transform = 'scale(1) rotate(0deg)', 100);
+
+            if (hits === 10) {
+                alert("Ouch! Okay, I think I learned my lesson. I really am sorry. ❤️");
+            }
+        }
+    </script>
+</body>
+
+</html>

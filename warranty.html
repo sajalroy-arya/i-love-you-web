@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifetime Warranty 🛡️</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #f4f4f4;
+            color: #333;
+            font-family: 'Helvetica', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+
+        .coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .coupon {
+            background: white;
+            border: 2px dashed #999;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .coupon:hover {
+            transform: translateY(-5px);
+        }
+
+        .coupon.redeemed {
+            opacity: 0.6;
+            background: #eee;
+        }
+
+        .coupon.redeemed::after {
+            content: "REDEEMED";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 3rem;
+            color: red;
+            border: 5px solid red;
+            padding: 10px;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        .coupon-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #e74c3c;
+        }
+
+        .btn-redeem {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn-redeem:hover {
+            background: #34495e;
+        }
+
+        .fine-print {
+            font-size: 0.7rem;
+            color: #777;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="dashboard.html" style="position: absolute; top: 20px; left: 20px; color: #666; text-decoration: none;">←
+        Home</a>
+
+    <h1>Lifetime Warranty & Insurance</h1>
+    <p style="margin-bottom: 40px;">This relationship is protected by a lifetime guarantee.</p>
+
+    <div class="coupon-grid">
+        <!-- Coupon 1 -->
+        <div class="coupon" id="c1">
+            <div class="coupon-title">Free Apology</div>
+            <p>Redeem this to get an instant, sincere apology from me, no questions asked.</p>
+            <button class="btn-redeem" onclick="redeem('c1')">Redeem Now</button>
+            <div class="fine-print">Valid forever. Limit 1 per month.</div>
+        </div>
+
+        <!-- Coupon 2 -->
+        <div class="coupon" id="c2">
+            <div class="coupon-title">Rage Cool-Down</div>
+            <p>I will shut up and let you vent for 10 minutes straight.</p>
+            <button class="btn-redeem" onclick="redeem('c2')">Redeem Now</button>
+            <div class="fine-print">Batteries not included.</div>
+        </div>
+
+        <!-- Coupon 3 -->
+        <div class="coupon" id="c3">
+            <div class="coupon-title">"You Were Right"</div>
+            <p>I will admit I was wrong and you were right.</p>
+            <button class="btn-redeem" onclick="redeem('c3')">Redeem Now</button>
+            <div class="fine-print">Use wisely. Extremely rare.</div>
+        </div>
+    </div>
+
+    <div style="margin-top: 50px; opacity: 0.5; font-size: 0.8rem; cursor: pointer; display: flex; gap: 20px;">
+        <span onclick="resetCoupons()">[ Reset All ]</span>
+        <span onclick="reactivateApology()">[ Reactivate Apology ]</span>
+    </div>
+
+    <script>
+        // Load Status
+        const redeemed = JSON.parse(localStorage.getItem('coupons') || '{}');
+
+        function reactivateApology() {
+            if (confirm("Reactivate the Apology coupon?")) {
+                redeemed['c1'] = false;
+                localStorage.setItem('coupons', JSON.stringify(redeemed));
+                location.reload();
+            }
+        }
+
+        function init() {
+            for (const id in redeemed) {
+                if (redeemed[id]) {
+                    markRedeemed(id);
+                }
+            }
+        }
+
+        // Reset Feature (Hidden/Small)
+        function resetCoupons() {
+            if (confirm("Reinstate all coupons? (Only do this if you clicked by mistake)")) {
+                localStorage.removeItem('coupons');
+                location.reload();
+            }
+        }
+
+        function wRedeem(id) {
+            if (confirm("Are you sure you want to use this coupon? It cannot be undone.")) {
+                redeemed[id] = true;
+                localStorage.setItem('coupons', JSON.stringify(redeemed));
+                markRedeemed(id);
+                alert("Coupon Redeemed! Screen shot this and send it to me.");
+            }
+        }
+
+        // Alias for onclick
+        window.redeem = wRedeem;
+
+        function markRedeemed(id) {
+            const el = document.getElementById(id);
+            el.classList.add('redeemed');
+            el.querySelector('button').disabled = true;
+            el.querySelector('button').innerText = "Used";
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

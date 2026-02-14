@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Naughty Deck 😈</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/intimate.css">
+</head>
+
+<body>
+
+    <a href="dashboard.html" class="back-link">← Escape</a>
+
+    <div class="game-container">
+        <h1 class="glow-text">The Naughty Deck</h1>
+        <p class="subtitle">Dare to draw?</p>
+
+        <div class="deck-area">
+            <!-- The Deck Stack -->
+            <div class="card-stack" onclick="drawCard()">
+                <div class="card card-back" style="transform: translate(-5px, -5px) rotate(-2deg);"></div>
+                <div class="card card-back" style="transform: translate(5px, 5px) rotate(2deg);"></div>
+                <div class="card card-back" id="top-card">
+                    <div class="center-icon">😈</div>
+                    <p>Tap to Draw</p>
+                </div>
+            </div>
+
+            <!-- The Active Card (Hidden initially) -->
+            <div class="card card-face" id="active-card" style="display: none;">
+                <div class="card-category" id="card-category">🔥 TEASE</div>
+                <div class="card-content">
+                    <div class="icon" id="card-icon">💋</div>
+                    <p id="card-text">Loading...</p>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-small" onclick="resetDeck()">Next Card</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item"><span class="dot tease"></span> Tease</div>
+            <div class="stat-item"><span class="dot passion"></span> Passion</div>
+            <div class="stat-item"><span class="dot wild"></span> Wildcard (Rare)</div>
+        </div>
+    </div>
+
+    <script src="js/intimate.js"></script>
+</body>
+
+</html>

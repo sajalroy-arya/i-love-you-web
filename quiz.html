@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Quiz ❓</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            width: 100%;
+            max-width: 600px;
+            margin: var(--spacing-lg) auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .quiz-header {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .quiz-header h2 {
+            text-align: center;
+            margin: 0;
+            color: var(--color-white);
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            font-size: 1.1rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            transition: background 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        ul li:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hide radio button visually but keep accessible */
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.5);
+            accent-color: var(--color-pink);
+        }
+
+        label {
+            cursor: pointer;
+            width: 100%;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="dashboard.html" class="btn" style="position: fixed; top: 1rem; left: 1rem; z-index: 100;">← Back</a>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-top: var(--spacing-lg);">How well do you know us?</h1>
+
+        <div class="quiz-container" id="quiz">
+            <div class="quiz-header">
+                <h2 id="question">Question text</h2>
+            </div>
+
+            <ul>
+                <li>
+                    <input type="radio" name="answer" id="a" class="answer">
+                    <label for="a" id="a_text">Option A</label>
+                </li>
+                <li>
+                    <input type="radio" name="answer" id="b" class="answer">
+                    <label for="b" id="b_text">Option B</label>
+                </li>
+                <li>
+                    <input type="radio" name="answer" id="c" class="answer">
+                    <label for="c" id="c_text">Option C</label>
+                </li>
+                <li>
+                    <input type="radio" name="answer" id="d" class="answer">
+                    <label for="d" id="d_text">Option D</label>
+                </li>
+            </ul>
+
+            <button id="submit" class="btn" style="width: 100%;">Submit</button>
+        </div>
+    </div>
+
+    <script src="js/quiz.js"></script>
+
+    <div class="blob blob-1 floating" style="bottom: -100px; left: -100px; opacity: 0.3;"></div>
+
+</body>
+
+</html>

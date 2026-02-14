@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Void 🌑</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #000;
+            /* Pure black for the void */
+        }
+
+        .vent-container {
+            width: 80%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 200;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #0a0a0a;
+            border: 1px solid #222;
+            color: #ddd;
+            padding: 20px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #444;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-scream {
+            margin-top: 30px;
+            background: #222;
+            color: #666;
+            border: 1px solid #333;
+            padding: 15px 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .btn-scream:hover {
+            background: #d90429;
+            color: white;
+            border-color: #d90429;
+            box-shadow: 0 0 30px rgba(217, 4, 41, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Glitch Effect Class */
+        .glitch-out {
+            animation: glitchDestroy 0.5s forwards;
+        }
+
+        @keyframes glitchDestroy {
+            0% {
+                transform: translate(0);
+                opacity: 1;
+                filter: blur(0);
+            }
+
+            20% {
+                transform: translate(-5px, 5px);
+                opacity: 0.8;
+                filter: blur(2px);
+            }
+
+            40% {
+                transform: translate(5px, -5px);
+                opacity: 0.6;
+                filter: blur(4px);
+            }
+
+            60% {
+                transform: translate(-10px, 10px) scale(0.9);
+                opacity: 0.4;
+                filter: contrast(200%);
+            }
+
+            100% {
+                transform: translate(0) scale(0);
+                opacity: 0;
+                filter: blur(20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="dashboard.html" class="logout-btn" style="top: 20px; left: 20px; right: auto;">← Return</a>
+
+    <div class="vent-container">
+        <h1>Scream into the Void</h1>
+        <textarea id="vent-area" placeholder="Type everything that's hurting you here..."></textarea>
+        <button class="btn-scream" onclick="scream()">Let it Go</button>
+    </div>
+
+    <script>
+        function scream() {
+            const area = document.getElementById('vent-area');
+            if (!area.value.trim()) return;
+
+            // Visual destruction
+            area.classList.add('glitch-out');
+
+            // Sound (Optional, browser might block audio context without interaction but this helps)
+            // const audio = new Audio('assets/scream.mp3'); 
+            // audio.volume = 0.2;
+            // audio.play().catch(e => console.log('Audio requires interaction'));
+
+            setTimeout(() => {
+                area.value = "";
+                area.classList.remove('glitch-out');
+                alert("It is gone. You are safe.");
+            }, 600);
+        }
+    </script>
+</body>
+
+</html>

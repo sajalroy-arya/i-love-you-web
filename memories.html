@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memories 📸</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) 0;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: transform 0.3s;
+            position: relative;
+            aspect-ratio: 1 / 1;
+            /* Square for now */
+        }
+
+        .memory-card:hover {
+            transform: scale(1.03);
+            z-index: 10;
+        }
+
+        .memory-img-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--color-purple), var(--color-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: var(--spacing-sm);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .memory-card:hover .caption {
+            transform: translateY(0);
+        }
+
+        .caption h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+            color: var(--color-yellow);
+        }
+
+        .caption p {
+            font-size: 0.9rem;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="dashboard.html" class="btn" style="position: fixed; top: 1rem; left: 1rem; z-index: 100;">← Back</a>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-top: var(--spacing-lg);">Flashbacks</h1>
+        <p style="text-align: center; opacity: 0.7;">Hover to see what I remember...</p>
+
+        <div class="gallery">
+            <!-- Memory 1 -->
+            <div class="memory-card">
+                <div class="memory-img-placeholder">📸</div> <!-- Replace with <img> -->
+                <div class="caption">
+                    <h3>That Trip</h3>
+                    <p>Remember when we got lost but didn't care?</p>
+                </div>
+            </div>
+
+            <!-- Memory 2 -->
+            <div class="memory-card">
+                <div class="memory-img-placeholder" style="filter: hue-rotate(45deg);">🥰</div>
+                <div class="caption">
+                    <h3>Silly Faces</h3>
+                    <p>You look cute even when you try not to.</p>
+                </div>
+            </div>
+
+            <!-- Memory 3 -->
+            <div class="memory-card">
+                <div class="memory-img-placeholder" style="filter: hue-rotate(90deg);">🌟</div>
+                <div class="caption">
+                    <h3>Star Gazing</h3>
+                    <p>The night the sky was jealous of your sparkle.</p>
+                </div>
+            </div>
+
+            <!-- Memory 4 -->
+            <div class="memory-card">
+                <div class="memory-img-placeholder" style="filter: hue-rotate(135deg);">🎁</div>
+                <div class="caption">
+                    <h3>Surprise!</h3>
+                    <p>The look on your face was priceless.</p>
+                </div>
+            </div>
+
+            <!-- Memory 5 -->
+            <div class="memory-card">
+                <div class="memory-img-placeholder" style="filter: hue-rotate(180deg);">🍕</div>
+                <div class="caption">
+                    <h3>Late Night Pizza</h3>
+                    <p>Best dinner date ever.</p>
+                </div>
+            </div>
+
+            <!-- Memory 6 -->
+            <div class="memory-card">
+                <div class="memory-img-placeholder" style="filter: hue-rotate(220deg);">❤️</div>
+                <div class="caption">
+                    <h3>Just Us</h3>
+                    <p>My favorite place to be.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

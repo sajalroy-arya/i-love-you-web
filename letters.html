@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Desk 💌</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/letters.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Nanum+Pen+Script&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <a href="dashboard.html" class="back-link">← Leave Desk</a>
+
+    <div class="desk-container">
+
+        <!-- Navigation Tabs -->
+        <div class="desk-nav">
+            <button class="nav-btn active" onclick="switchMode('write')">Write Letter ✍️</button>
+            <button class="nav-btn" onclick="switchMode('read')">My Collection 📬</button>
+        </div>
+
+        <!-- WRITE MODE -->
+        <div id="write-mode" class="mode-section">
+
+            <div class="toolbar">
+                <!-- Vibe Selector -->
+                <div class="tool-group">
+                    <label>Vibe:</label>
+                    <select id="vibe-select" onchange="updateVibe()">
+                        <option value="love">💕 Love (Warm)</option>
+                        <option value="naughty">😈 Naughty (Dark)</option>
+                        <option value="sorry">😔 Apology (Soft)</option>
+                        <option value="angry">🔥 Angry (Burnt)</option>
+                        <option value="comfort">☁️ Comfort (Cozy)</option>
+                    </select>
+                </div>
+
+                <!-- Paper Selector -->
+                <div class="tool-group">
+                    <label>Paper:</label>
+                    <select id="paper-select" onchange="updatePaper()">
+                        <option value="parchment">📜 Parchment</option>
+                        <option value="lined">📝 Notebook</option>
+                        <option value="crumpled">🗑️ Crumpled</option>
+                        <option value="neon">✨ Neon Glow</option>
+                    </select>
+                </div>
+
+                <!-- Pen Selector -->
+                <div class="tool-group">
+                    <label>Pen:</label>
+                    <select id="pen-select" onchange="updatePen()">
+                        <option value="black">Black Ink</option>
+                        <option value="blue">Blue Ink</option>
+                        <option value="red">Red Ink</option>
+                        <option value="gold">Gold Gel</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- The Letter Canvas -->
+            <div class="letter-workspace">
+                <div id="letter-sheet" class="paper parchment">
+                    <textarea id="letter-content" class="pen-black" placeholder="Dear you..."></textarea>
+                </div>
+            </div>
+
+            <!-- Locking Mechanism -->
+            <div class="lock-panel">
+                <h3>🔒 Seal This Letter</h3>
+                <div class="lock-inputs">
+                    <input type="text" id="lock-code" placeholder="Set a Secret Code (e.g., 'KISS')">
+                    <input type="text" id="lock-hint" placeholder="Hint for the reader...">
+                </div>
+                <button class="btn-seal" onclick="saveLetter()">Seal & Hide Letter</button>
+            </div>
+
+        </div>
+
+        <!-- READ MODE -->
+        <div id="read-mode" class="mode-section" style="display: none;">
+            <h2 class="collection-title">Sealed Letters</h2>
+            <div id="letter-grid" class="envelope-grid">
+                <!-- Envelopes injected by JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Reader Modal -->
+    <div id="reader-modal" class="modal">
+        <div class="modal-content reader-content">
+            <span class="close-modal" onclick="closeReader()">&times;</span>
+            <div id="unlock-screen">
+                <h3>Enter Code to Open</h3>
+                <p id="hint-display" class="hint-text"></p>
+                <input type="text" id="unlock-input" placeholder="CODE">
+                <button class="btn-unlock" onclick="attemptUnlock()">Unlock</button>
+            </div>
+            <div id="letter-display" style="display: none;">
+                <!-- Letter Content Here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/letters.js"></script>
+</body>
+
+</html>

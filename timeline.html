@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Machine ⏳</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/timeline.css">
+</head>
+
+<body>
+
+    <a href="dashboard.html" class="back-link">← Return to Now</a>
+
+    <div class="timeline-wrapper">
+        <h1 id="era-title">The Era of "Hi"</h1>
+        <p id="era-date">Month 1</p>
+
+        <!-- Dynamic Content Area -->
+        <div class="memory-stage">
+            <div class="photo-frame">
+                <div class="placeholder-photo" id="era-photo">📸</div>
+            </div>
+
+            <div class="chat-bubble left" id="era-msg-her">
+                "Hey... you free?"
+            </div>
+            <div class="chat-bubble right" id="era-msg-me">
+                "For you? Always."
+            </div>
+            <div class="music-note" id="era-song">
+                🎵 Now Playing: "Perfect" - Ed Sheeran
+            </div>
+        </div>
+
+        <!-- The Slider -->
+        <div class="slider-container">
+            <input type="range" min="0" max="3" value="0" steps="1" id="time-slider">
+            <div class="ticks">
+                <span>Start</span>
+                <span>The Middle</span>
+                <span>Now</span>
+                <span>Forever</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/timeline.js"></script>
+</body>
+
+</html>

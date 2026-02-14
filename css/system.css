@@ -1,0 +1,340 @@
+/* System OS Styles 2.0 (Cyberpunk Terminal) */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    background: #050505;
+    color: #00ff41;
+    font-family: 'Share Tech Mono', monospace;
+    height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* CRT Scanline Effect */
+body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 999;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+.back-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    color: #00ff41;
+    text-decoration: none;
+    z-index: 1000;
+    text-transform: uppercase;
+    border: 1px solid #00ff41;
+    padding: 5px 10px;
+    background: rgba(0, 255, 65, 0.1);
+}
+
+.os-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-top: 60px;
+}
+
+/* Header & XP */
+.os-header {
+    background: rgba(0, 20, 0, 0.8);
+    border: 1px solid #00ff41;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px #00ff41;
+}
+
+.level-badge {
+    color: #00ff41;
+    font-size: 0.9rem;
+    border: 1px solid #00ff41;
+    padding: 2px 8px;
+    display: inline-block;
+    text-shadow: 0 0 5px #00ff41;
+}
+
+.xp-container {
+    flex-grow: 1;
+    max-width: 500px;
+}
+
+.xp-bar {
+    height: 20px;
+    background: #000;
+    border: 1px solid #00ff41;
+    margin-bottom: 5px;
+    position: relative;
+}
+
+.xp-fill {
+    height: 100%;
+    background: #00ff41;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 15px #00ff41;
+}
+
+.xp-text {
+    text-align: right;
+    font-size: 0.8rem;
+    color: #00ff41;
+}
+
+/* Grid Layout */
+.os-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.panel {
+    background: rgba(0, 10, 0, 0.9);
+    border: 1px solid #00ff41;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.05);
+}
+
+.panel h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #00ff41;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    color: #00ff41;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Patch Notes - Typewriter style */
+.patch-notes {
+    grid-row: span 2;
+}
+
+#patch-list {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+}
+
+#patch-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(0, 255, 65, 0.3);
+    color: #ccffcc;
+}
+
+#patch-list li::before {
+    content: ">";
+    color: #00ff41;
+    margin-right: 10px;
+}
+
+/* Stock Market */
+.stock-market {
+    grid-column: span 2;
+    min-height: 300px;
+}
+
+@media (max-width: 768px) {
+    .stock-market {
+        grid-column: span 1;
+    }
+}
+
+.stock-status {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #d2a8ff;
+    /* Keep purple for contrast */
+}
+
+/* Weekly Challenge */
+.challenge {
+    border-color: #d2a8ff;
+    color: #d2a8ff;
+}
+
+.challenge h3 {
+    color: #d2a8ff;
+    border-color: #d2a8ff;
+}
+
+.timer {
+    font-size: 0.8rem;
+    color: #a8a8a8;
+    margin-top: 10px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Bug Report */
+.bug-report textarea {
+    width: 100%;
+    height: 100px;
+    background: #000;
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    padding: 10px;
+    resize: none;
+    margin-bottom: 10px;
+    font-family: inherit;
+}
+
+.bug-report textarea:focus {
+    outline: none;
+    box-shadow: 0 0 10px #00ff41;
+}
+
+.btn-os {
+    background: rgba(0, 255, 65, 0.2);
+    color: #00ff41;
+    border: 1px solid #00ff41;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+
+.btn-os:hover {
+    background: #00ff41;
+    color: black;
+    box-shadow: 0 0 20px #00ff41;
+}
+
+/* Chaos Button */
+.chaos-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(45deg,
+            #000,
+            #000 10px,
+            #111 10px,
+            #111 20px);
+}
+
+.chaos-btn {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #000;
+    border: 4px solid #ff0000;
+    color: #ff0000;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    animation: pulse-red 2s infinite;
+    transition: transform 0.1s;
+    font-family: inherit;
+    text-transform: uppercase;
+}
+
+.chaos-btn:hover {
+    background: #ff0000;
+    color: black;
+}
+
+.chaos-btn:active {
+    transform: scale(0.95);
+}
+
+@keyframes pulse-red {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(255, 0, 0, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+    }
+}
+
+/* Transmission Link */
+.transmission-link {
+    cursor: pointer;
+    border-color: #00ffff;
+}
+
+.transmission-link h3 {
+    color: #00ffff;
+    border-color: #00ffff;
+}
+
+.transmission-link:hover {
+    background: rgba(0, 255, 255, 0.1);
+}
+
+/* BOOT LOADING SCREEN */
+#boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: #00ff41;
+    z-index: 2000;
+    padding: 40px;
+    font-family: 'Share Tech Mono', monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.boot-text {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+/* Chaos Modal */
+.chaos-content {
+    background: #000;
+    border: 2px solid #ff0000;
+    color: #ff0000;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.cursor {
+    animation: blink 1s infinite;
+}

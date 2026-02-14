@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SajalOS v2.3.1 💾</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/system.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Using Chart.js for Stock Market -->
+</head>
+
+<body>
+
+    <div id="boot-screen">
+        <div class="boot-text">INITIALIZING...</div>
+    </div>
+
+    <a href="dashboard.html" class="back-link">← Exit OS</a>
+
+    <div class="os-container">
+
+        <!-- Header & XP -->
+        <header class="os-header">
+            <div class="user-profile">
+                <div class="avatar">👸</div>
+                <div>
+                    <h2>Player 1</h2>
+                    <div class="level-badge" id="level-title">Level 1: Crush</div>
+                </div>
+            </div>
+            <div class="xp-container">
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xp-fill" style="width: 0%"></div>
+                </div>
+                <div class="xp-text"><span id="current-xp">0</span> / <span id="max-xp">100</span> XP</div>
+            </div>
+        </header>
+
+        <div class="os-grid">
+
+            <!-- Patch Notes -->
+            <div class="panel patch-notes">
+                <h3>📜 Boyfriend Patch Notes v2.3.1</h3>
+                <ul id="patch-list">
+                    <!-- Injected by JS -->
+                </ul>
+            </div>
+
+            <!-- Stock Market -->
+            <div class="panel stock-market">
+                <h3>📈 Simp Stock Market</h3>
+                <canvas id="stockChart"></canvas>
+                <div class="stock-status" id="stock-status">Market Status: Volatile</div>
+            </div>
+
+            <!-- Weekly Challenge -->
+            <div class="panel challenge">
+                <h3>🎯 Weekly Challenge</h3>
+                <p id="challenge-text">Loading mission...</p>
+                <div class="timer">Resets in: <span id="challenge-timer">2d 4h</span></div>
+            </div>
+
+            <!-- Bug Report -->
+            <div class="panel bug-report">
+                <h3>🐞 Report Issue</h3>
+                <textarea id="bug-desc"
+                    placeholder="Describe the behavior (e.g., 'Did not text back fast enough')..."></textarea>
+                <button class="btn-os" onclick="submitBug()">Submit Ticket</button>
+            </div>
+
+            <!-- Chaos Button -->
+            <div class="panel chaos-panel">
+                <button class="chaos-btn" onclick="triggerChaos()">DO NOT PRESS</button>
+            </div>
+
+            <!-- Private Transmission Link -->
+            <div class="panel transmission-link" onclick="location.href='transmission.html'">
+                <h3>📡 Private Transmission</h3>
+                <p>Incoming encrypted messages...</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Chaos Modal -->
+    <div id="chaos-modal" class="modal">
+        <div class="modal-content chaos-content">
+            <span class="close-modal" onclick="closeChaos()">&times;</span>
+            <div id="chaos-result"></div>
+        </div>
+    </div>
+
+    <script src="js/system.js"></script>
+    <script src="js/stock.js"></script>
+</body>
+
+</html>

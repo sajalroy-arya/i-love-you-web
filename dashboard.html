@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard ❤️</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- Ambient Light Effects -->
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+
+    <!-- Cuteness Overload & Interaction -->
+    <div class="cats-container" onclick="interactCats()"
+        style="position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 250px; cursor: pointer; z-index: 10; transition: transform 0.2s;">
+        <img id="cat-couple" src="https://media.tenor.com/On7kNbK1q2IAAAAi/peach-goma-peach-and-goma.gif"
+            alt="Cute Cats" style="width: 100%; pointer-events: none;">
+    </div>
+
+    <!-- Cat Interaction Script -->
+    <script>
+        const catImg = document.getElementById('cat-couple');
+        const catContainer = document.querySelector('.cats-container');
+
+        // Cute Actions
+        const catActions = [
+            "https://media.tenor.com/On7kNbK1q2IAAAAi/peach-goma-peach-and-goma.gif", // Lap (Default)
+            "https://media.tenor.com/V_Vee4hD2p8AAAAi/cat-kiss.gif", // Kissing
+            "https://media.tenor.com/N2s4C_m5v8wAAAAi/mochi-peach.gif", // Hugging/Nuzzling
+            "https://media.tenor.com/PhWk5fK8OwwAAAAi/cute-love.gif" // Making Love (Hearts Explosion)
+        ];
+
+        let currentAction = 0;
+
+        function interactCats() {
+            // Cycle through actions
+            currentAction = (currentAction + 1) % catActions.length;
+            catImg.src = catActions[currentAction];
+
+            // Love Burst Effect
+            createLoveBurst();
+
+            // Animation
+            catContainer.style.transform = "translateX(-50%) scale(1.1)";
+            setTimeout(() => catContainer.style.transform = "translateX(-50%) scale(1)", 200);
+        }
+
+        function createLoveBurst() {
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.innerText = ['❤️', '💖', '💕', '💋'][Math.floor(Math.random() * 4)];
+                heart.style.position = 'fixed';
+                heart.style.bottom = '150px';
+                heart.style.left = (window.innerWidth / 2) + (Math.random() * 100 - 50) + 'px';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '100';
+                heart.style.animation = `floatUpCats 1.5s ease-out forwards`;
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 1500);
+            }
+        }
+
+        // Add minimal style for floatUpCats
+        const catStyle = document.createElement('style');
+        catStyle.innerHTML = `
+            @keyframes floatUpCats {
+                0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+                20% { opacity: 1; transform: translate(0, -20px) scale(1.2); }
+                100% { transform: translate(${Math.random() * 40 - 20}px, -150px) scale(1); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(catStyle);
+    </script>
+
+    <a href="index.html" class="logout-btn">Lock Device</a>
+
+    <!-- Dynamic Timer (Sexy Hidden Top Bar) -->
+    <div class="timer-dashboard">
+        <div class="timer-box">
+            <span class="timer-label">Time Spent Loving You</span>
+            <div id="relationship-timer"></div>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header" style="margin-top: 40px;">
+            <h1>Welcome Home, Love</h1>
+            <p>Our Digital Universe</p>
+        </header>
+
+        <div class="grid-container">
+            <!-- 1. The Story -->
+            <a href="storyboard.html" class="glass-card card-theme-pink">
+                <div class="card-icon">📖</div>
+                <h3>Our Story</h3>
+                <p>Where it all began...</p>
+            </a>
+
+            <!-- 2. The Truth -->
+            <a href="truth.html" class="glass-card card-dark">
+                <div class="card-icon">👁️</div>
+                <h3>The Truth</h3>
+                <p>No filters. Just honesty.</p>
+            </a>
+
+            <!-- 3. Memories -->
+            <a href="memories.html" class="glass-card card-theme-purple">
+                <div class="card-icon">📸</div>
+                <h3>Memories</h3>
+                <p>Moments frozen in time.</p>
+            </a>
+
+            <!-- 4. Quiz -->
+            <a href="quiz.html" class="glass-card card-theme-yellow">
+                <div class="card-icon">❓</div>
+                <h3>Quiz</h3>
+                <p>How well do you know us?</p>
+            </a>
+
+            <!-- 5. Mini Games -->
+            <a href="games.html" class="glass-card card-theme-cyan">
+                <div class="card-icon">🎮</div>
+                <h3>Mini Games</h3>
+                <p>Play for my heart.</p>
+            </a>
+
+            <!-- 6. Heartbound Adventure -->
+            <a href="adventure.html" class="glass-card card-theme-green">
+                <div class="card-icon">⚔️</div>
+                <h3>Heartbound</h3>
+                <p>Our Co-op Adventure</p>
+            </a>
+
+            <!-- 7. Letter Desk (New) -->
+            <a href="letters.html" class="glass-card card-theme-yellow">
+                <div class="card-icon">💌</div>
+                <h3>The Desk</h3>
+                <p>A safe place to write.</p>
+            </a>
+
+            <!-- 8. Naughty Deck -->
+            <a href="intimate.html" class="glass-card card-theme-red">
+                <div class="card-icon">😈</div>
+                <h3>The Naughty Deck</h3>
+                <p>Dare to draw?</p>
+            </a>
+
+            <!-- 9. Future Simulator -->
+            <a href="future.html" class="glass-card card-theme-purple">
+                <div class="card-icon">🔮</div>
+                <h3>Future Simulator</h3>
+                <p>Build our tomorrow.</p>
+            </a>
+
+            <!-- 10. Time Machine -->
+            <a href="timeline.html" class="glass-card card-theme-yellow">
+                <div class="card-icon">⏳</div>
+                <h3>Time Machine</h3>
+                <p>Travel through us.</p>
+            </a>
+
+            <!-- 11. The Void -->
+            <a href="void.html" class="glass-card card-dark">
+                <div class="card-icon">🌑</div>
+                <h3>The Void</h3>
+                <p>Life without you.</p>
+            </a>
+
+            <!-- 12. The Hunt -->
+            <a href="layers.html" class="glass-card card-theme-red">
+                <div class="card-icon">🕵️‍♀️</div>
+                <h3>The Hunt</h3>
+                <p>Find real world codes.</p>
+            </a>
+
+            <!-- 13. Sajal 2.0 -->
+            <a href="chat.html" class="glass-card card-theme-green">
+                <div class="card-icon">🤖</div>
+                <h3>Sajal 2.0</h3>
+                <p>Talk to my AI.</p>
+            </a>
+
+            <!-- 14. Warranty -->
+            <a href="warranty.html" class="glass-card card-theme-cyan">
+                <div class="card-icon">🛡️</div>
+                <h3>Warranty</h3>
+                <p>Redeem coupons.</p>
+            </a>
+
+            <!-- 15. The Vault -->
+            <a href="vault.html" class="glass-card card-theme-yellow">
+                <div class="card-icon">🔒</div>
+                <h3>The Vault</h3>
+                <p>Opens in 2027.</p>
+            </a>
+
+            <!-- 16. The Temple -->
+            <a href="temple.html" class="glass-card card-theme-yellow">
+                <div class="card-icon">🕯️</div>
+                <h3>The Temple</h3>
+                <p>Pray/Wish/Peace.</p>
+            </a>
+
+            <!-- 17. The Vent (New) -->
+            <a href="vent.html" class="glass-card card-theme-red">
+                <div class="card-icon">🗣️</div>
+                <h3>The Vent</h3>
+                <p>Scream into the void.</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Floating Reason Button -->
+    <div id="reason-btn-float" onclick="document.getElementById('reason-modal').style.display='flex'">
+        💌
+    </div>
+
+    <!-- Reasons Modal -->
+    <div id="reason-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal"
+                onclick="document.getElementById('reason-modal').style.display='none'">&times;</span>
+            <div id="reason-text">...</div>
+            <button id="new-reason-btn" class="btn" onclick="showReason()">One More Reason</button>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <div style="font-size: 1.2rem;">🎵</div>
+        <audio controls loop>
+            <source src="assets/music.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Floating Hearts Script -->
+    <div class="hearts-container" id="hearts-container"></div>
+
+
+    <!-- Love Tree Modal -->
+    <div id="love-tree-modal" class="modal">
+        <div class="modal-content" style="background: rgba(10, 20, 10, 0.9);">
+            <span class="close-modal"
+                onclick="document.getElementById('love-tree-modal').style.display='none'">&times;</span>
+            <h2 style="color: #00ff41; font-family: 'Dancing Script', cursive; margin-bottom: 20px;">Our Growing Love
+            </h2>
+
+            <div id="tree-container" style="font-size: 8rem; margin: 30px 0; transition: transform 0.5s;">
+                🌱
+            </div>
+
+            <h3 id="tree-stage-name" style="color: white; margin-bottom: 10px;">Seedling</h3>
+            <p id="tree-description" style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">
+                Just like this tree, our love is growing every single second.
+            </p>
+        </div>
+    </div>
+
+    <script src="js/timer.js"></script>
+    <script src="js/reasons.js"></script>
+
+    <!-- Love Tree Logic -->
+    <script>
+        const treeModal = document.getElementById('love-tree-modal');
+        const timerBtn = document.querySelector('.timer-dashboard');
+        const treeContainer = document.getElementById('tree-container');
+        const stageName = document.getElementById('tree-stage-name');
+        const treeDesc = document.getElementById('tree-description');
+
+        // Open Modal
+        timerBtn.addEventListener('click', () => {
+            treeModal.style.display = 'flex';
+            updateTree();
+        });
+
+        function updateTree() {
+            // Calculate time difference
+            const start = new Date(2025, 9, 28, 14, 45); // Oct 28, 2025
+            const now = new Date();
+            const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+
+            let stage = '🌱';
+            let name = 'Seedling';
+            let desc = "Our love has just been planted. It's fragile but full of life.";
+
+            if (diffDays > 30) {
+                stage = '🌿';
+                name = 'Sapling';
+                desc = "We are taking root. Stronger every day.";
+            }
+            if (diffDays > 180) {
+                stage = '🌳';
+                name = 'Young Tree';
+                desc = "We have weathered storms and grown tall.";
+            }
+            if (diffDays > 365) {
+                stage = '🌸';
+                name = 'Blossoming Tree';
+                desc = "A beautiful, mature love that blooms for eternity.";
+            }
+
+            treeContainer.innerText = stage;
+            stageName.innerText = name;
+            treeDesc.innerText = desc;
+        }
+    </script>
+
+    <!-- Premium Tilt Effect -->
+    <script>
+        // Simple 3D Tilt Effect for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -10; // Max 10deg rotation
+                const rotateY = ((x - centerX) / centerX) * 10;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,303 @@
+/* Letters Desk Styles */
+
+body {
+    background: #1e1e1e;
+    color: #e0e0e0;
+    font-family: 'Outfit', sans-serif;
+    transition: background 0.5s;
+}
+
+.back-link {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    color: #aaa;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.desk-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-top: 60px;
+}
+
+/* Navigation */
+.desk-nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: #aaa;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.nav-btn.active,
+.nav-btn:hover {
+    background: #d4a373;
+    color: #1e1e1e;
+    font-weight: bold;
+}
+
+/* Toolbar */
+.toolbar {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.tool-group label {
+    font-size: 0.8rem;
+    color: #888;
+    margin-right: 5px;
+}
+
+select {
+    background: #333;
+    color: white;
+    border: 1px solid #444;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Workspace */
+.letter-workspace {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    perspective: 1000px;
+}
+
+.paper {
+    width: 100%;
+    max-width: 600px;
+    min-height: 500px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.5s;
+    position: relative;
+}
+
+/* Paper Types */
+.parchment {
+    background: #f3e5ab;
+    background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+    /* Fallback/Blend */
+}
+
+.lined {
+    background: white;
+    background-image: linear-gradient(#e1e1e1 1px, transparent 1px);
+    background-size: 100% 30px;
+    line-height: 30px;
+}
+
+.crumpled {
+    background: #e6e6e6;
+    background-image: radial-gradient(circle, #ddd 10%, transparent 10%), radial-gradient(circle, #ccc 10%, transparent 10%);
+    /* Fake visual noise */
+    transform: rotate(1deg);
+    border-radius: 2px;
+}
+
+.neon {
+    background: #111;
+    border: 2px solid #ff00de;
+    box-shadow: 0 0 20px rgba(255, 0, 222, 0.2);
+}
+
+/* Text Area */
+textarea {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    background: transparent;
+    border: none;
+    resize: none;
+    font-size: 1.4rem;
+    line-height: 1.6;
+}
+
+textarea:focus {
+    outline: none;
+}
+
+/* Pens */
+.pen-black {
+    color: #2c3e50;
+    font-family: 'Dancing Script', cursive;
+}
+
+.pen-blue {
+    color: #2980b9;
+    font-family: 'Shadows Into Light', cursive;
+}
+
+.pen-red {
+    color: #c0392b;
+    font-family: 'Nanum Pen Script', cursive;
+}
+
+.pen-gold {
+    color: #d4af37;
+    font-family: 'Dancing Script', cursive;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Vibe Themes applied to body/ui */
+.vibe-love body {
+    background: #3d1e1e;
+}
+
+.vibe-naughty body {
+    background: #1a0505;
+}
+
+.vibe-angry body {
+    background: #2b0c0c;
+}
+
+.vibe-sorry body {
+    background: #151a21;
+}
+
+.vibe-comfort body {
+    background: #2f2a20;
+}
+
+/* Lock Panel */
+.lock-panel {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.lock-inputs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.lock-inputs input {
+    background: #333;
+    border: 1px solid #444;
+    padding: 10px;
+    color: white;
+    border-radius: 5px;
+}
+
+.btn-seal {
+    background: #d4a373;
+    color: #1e1e1e;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.btn-seal:hover {
+    transform: scale(1.05);
+}
+
+/* Envelope Grid */
+.envelope-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.envelope {
+    background: #eee;
+    height: 150px;
+    position: relative;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #333;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 70px solid #ddd;
+    /* Flap */
+}
+
+.envelope:hover {
+    transform: translateY(-10px) rotate(2deg);
+}
+
+.seal {
+    font-size: 2rem;
+    margin-top: 20px;
+}
+
+.envelope-hint {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 5px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* Modal */
+.reader-content {
+    background: #1e1e1e;
+    padding: 40px;
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    border-radius: 10px;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.reader-content input {
+    width: 200px;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.btn-unlock {
+    background: #4ef037;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    color: #000;
+    font-weight: bold;
+}

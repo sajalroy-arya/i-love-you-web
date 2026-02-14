@@ -1,0 +1,348 @@
+/* Premium Dashboard Styles */
+
+.dashboard-container {
+    perspective: 1000px;
+    /* Enable 3D space */
+    padding: var(--spacing-lg) var(--spacing-sm);
+}
+
+/* Hero Section */
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+.dashboard-header h1 {
+    font-size: 4rem;
+    font-weight: 200;
+    /* Ultra thin luxury feel */
+    letter-spacing: -2px;
+    background: linear-gradient(to right, #fff, #a29bfe);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(162, 155, 254, 0.3);
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Premium Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    /* More breathing room */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* The Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    /* Extremely subtle */
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    /* Softer corners */
+    padding: 40px 30px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow:
+        0 4px 24px -1px rgba(0, 0, 0, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Hover Effects (The "Lift") */
+.glass-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 20px 40px -5px rgba(0, 0, 0, 0.4),
+        0 0 0 2px rgba(255, 255, 255, 0.1),
+        /* Glow border */
+        inset 0 0 50px rgba(255, 255, 255, 0.05);
+}
+
+/* Inner Glow Element */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.1),
+            transparent);
+    transition: 0.5s;
+}
+
+.glass-card:hover::before {
+    left: 100%;
+}
+
+/* Typography & Icons */
+.card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    display: inline-block;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+    transition: transform 0.3s;
+}
+
+.glass-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.glass-card h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.glass-card p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+/* Specific Card Themes (Gradients) */
+.card-theme-pink:hover .card-icon {
+    filter: drop-shadow(0 0 20px #FF006E);
+}
+
+.card-theme-pink:hover {
+    border-color: rgba(255, 0, 110, 0.4);
+}
+
+.card-theme-purple:hover .card-icon {
+    filter: drop-shadow(0 0 20px #9D4EDD);
+}
+
+.card-theme-purple:hover {
+    border-color: rgba(157, 78, 221, 0.4);
+}
+
+.card-theme-yellow:hover .card-icon {
+    filter: drop-shadow(0 0 20px #FFD60A);
+}
+
+.card-theme-yellow:hover {
+    border-color: rgba(255, 214, 10, 0.4);
+}
+
+.card-theme-red:hover .card-icon {
+    filter: drop-shadow(0 0 20px #D90429);
+}
+
+.card-theme-red:hover {
+    border-color: rgba(217, 4, 41, 0.4);
+}
+
+.card-theme-cyan:hover .card-icon {
+    filter: drop-shadow(0 0 20px #00FFFF);
+}
+
+.card-theme-cyan:hover {
+    border-color: rgba(0, 255, 255, 0.4);
+}
+
+.card-theme-green:hover .card-icon {
+    filter: drop-shadow(0 0 20px #00FF41);
+}
+
+.card-theme-green:hover {
+    border-color: rgba(0, 255, 65, 0.4);
+}
+
+/* Special Cards */
+.card-dark {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.card-dark:hover {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Heartbeat Timer 2.0 (Lub-Dub) */
+.timer-dashboard {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-top: 20px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    width: 100%;
+    max-width: 800px;
+    /* Wide container */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.timer-box {
+    display: flex;
+    /* Flex to align text */
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(255, 0, 110, 0.1);
+    /* Lovey Red tint */
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 30px rgba(255, 0, 110, 0.2);
+    animation: lubdub 2s infinite ease-in-out;
+    /* The Rhythm */
+}
+
+/* Specific Lub-Dub Rhythm: Pulse (Systole), Relax (Diastole), Pulse, Pause */
+@keyframes lubdub {
+    0% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(255, 0, 110, 0.5);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.03);
+        box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+#relationship-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    font-family: 'Outfit', sans-serif;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+}
+
+.time-unit .number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.time-unit .label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: #ffcccc;
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+/* Label for Timer */
+.timer-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 5px;
+}
+
+/* Mobile Polish */
+@media (max-width: 768px) {
+    .dashboard-header h1 {
+        font-size: 2.5rem;
+        /* Smaller title */
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+        /* Single column */
+        gap: 20px;
+    }
+
+    .glass-card {
+        padding: 30px 20px;
+    }
+
+    .timer-dashboard {
+        width: 90%;
+        /* Fit screen */
+    }
+
+    #relationship-timer {
+        font-size: 1rem;
+        /* Fit text */
+        display: flex;
+        flex-wrap: wrap;
+        /* Wrap if needed */
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .time-unit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Reason Button (Floating) */
+#reason-btn-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--color-pink);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 0, 110, 0.4);
+    transition: transform 0.3s;
+    z-index: 100;
+}
+
+#reason-btn-float:hover {
+    transform: scale(1.1) rotate(10deg);
+}
